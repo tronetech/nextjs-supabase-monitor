@@ -8,7 +8,7 @@ interface GenericTableProps {
   tableName: string
 }
 
-type TableRow = Record<string, any>
+type TableRow = Record<string, unknown>
 
 export default function GenericTable({ tableName }: GenericTableProps) {
   const [data, setData] = useState<TableRow[]>([])
@@ -114,7 +114,7 @@ export default function GenericTable({ tableName }: GenericTableProps) {
         </thead>
         <tbody className="divide-y divide-gray-200">
           {data.map((row, index) => (
-            <tr key={row.id || index} className="hover:bg-gray-50">
+            <tr key={(row.id as string | number) || index} className="hover:bg-gray-50">
               {columns.map((column) => (
                 <td
                   key={column}
